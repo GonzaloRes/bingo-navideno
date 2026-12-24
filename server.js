@@ -23,12 +23,17 @@ app.get('/api/info', (req, res) => res.json({ lanUrl: getLanUrl(), port: Number(
 // ---------- Utilidades ----------
 function getLanIp() {
   const nets = os.networkInterfaces();
-  const candidates = [];
-  for (const list of Object.values(nets)) {
+  const all = [];
+  for (const [name, list] of Object.entries(nets)) {
     for (const net of list || []) {
-      if (net.family === 'IPv4' && !net.internal) candidates.push(net.address);
+      if (net.family === 'IPv4' && !net.internal) all.push({ name, address: net.address });
     }
   }
+  // Preferir la IP del WiFi: es la red en la que están los móviles.
+  // (Si hay varios adaptadores 192.168.x, elegir otro puede dejar el QR inalcanzable)
+  const wifi = all.find((i) => /wi-fi|wifi|wlan|^wl/i.test(i.name));
+  if (wifi) return wifi.address;
+  const candidates = all.map((i) => i.address);
   return (
     candidates.find((ip) => ip.startsWith('192.168.')) ||
     candidates.find((ip) => ip.startsWith('10.')) ||
