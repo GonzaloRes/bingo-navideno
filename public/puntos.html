@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bingo Navideño en la TV 📺</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="tv">
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="tv-shell">
+    <header class="tv-topbar">
+      <div class="brand">🎄 Bingo Navideño<span class="sub">Cena de Navidad · En la TV</span></div>
+      <div class="tv-controls">
+        <span class="pill" id="roundPill">Ronda 0</span>
+        <button class="icon-btn" id="fullscreenBtn" type="button">⛶ Pantalla completa</button>
+      </div>
+    </header>
+    <div class="garland">🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵</div>
+
+    <div class="tv-main">
+      <!-- Escenario de la bola -->
+      <section class="tv-panel tv-stage">
+        <div class="tv-stage-head">
+          <span class="pill" id="phasePill">En espera</span>
+          <span class="pill" id="drawnCount">0 de 90 bolas</span>
+        </div>
+        <div class="tv-stage-title" id="stageTitle">Esperando a que el anfitrión empiece la partida…</div>
+        <div class="tv-stage-ball">
+          <div class="tv-placeholder" id="placeholderEl"><span>🎄</span></div>
+          <div class="drum hidden" id="drumEl"><div class="drum-num" id="drumNum">?</div></div>
+          <div class="big-ball tv-big-ball hidden" id="bigBallEl"><span id="bigBallNum">0</span></div>
+        </div>
+        <div class="tv-stage-sub" id="stageSub">Pulsa en cualquier sitio de esta página para activar el sonido</div>
+        <div class="tv-recent-wrap">
+          <div class="mini-label" style="font-size:14px;">Últimas bolas:</div>
+          <div class="tv-recent" id="recentBalls"><span style="color:#bfe3d2;font-weight:700;">—</span></div>
+        </div>
+      </section>
+
+      <!-- Clasificación + QR -->
+      <aside class="tv-side">
+        <section class="tv-panel tv-scores">
+          <h2>🏆 Clasificación</h2>
+          <div class="tv-points-line" id="pointsLine"></div>
+          <div id="scoreList"></div>
+        </section>
+        <section class="tv-panel tv-qr">
+          <h2>📱 Juega desde tu móvil</h2>
+          <img id="qrImg" alt="Código QR para unirse al bingo">
+          <div class="tv-url" id="lanUrlBox">…</div>
+          <p>Escanea el código con la cámara del móvil (misma WiFi que la tele)</p>
+        </section>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Recuento -->
+  <div class="overlay hidden" id="recountOverlay">
+    <div class="overlay-box">
+      <div class="overlay-title">🔔 ¡Recuento de bolas!</div>
+      <div class="shelf">
+        <div class="shelf-grid" id="shelfGrid"></div>
+      </div>
+      <button class="btn-close" id="recountCloseBtn" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Banner Línea / Bingo -->
+  <div class="overlay hidden" id="bannerOverlay" style="z-index:60;">
+    <div class="overlay-box">
+      <div style="font-size:72px;">🎉</div>
+      <div class="banner-text" id="bannerText"></div>
+      <div class="banner-sub" id="bannerSub"></div>
+      <button class="btn-close" id="bannerCloseBtn" type="button">¡A seguir jugando!</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/puntos.js"></script>
+</body>
+</html>

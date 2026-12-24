@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Bingo Navideño 🎄</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <header class="topbar">
+    <div class="brand">🎄 Bingo Navideño<span class="sub">Cena de Navidad</span></div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <span class="pill hidden" id="myPoints"></span>
+      <button class="icon-btn hidden" id="scoresBtn" type="button">🏆 Puntos</button>
+    </div>
+  </header>
+  <div class="garland">🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵</div>
+
+  <main>
+    <!-- Lobby -->
+    <section id="lobbyView" class="card-panel">
+      <div style="font-size:44px;">🎅</div>
+      <h1>¡Bienvenido al Bingo!</h1>
+      <p>Escribe tu nombre y entra en la sala.<br>Cuando el anfitrión empiece la partida, recibirás tu cartón.</p>
+      <form id="joinForm">
+        <input class="name-input" id="nameInput" type="text" placeholder="Tu nombre (ej. Carmen)" maxlength="24" autocomplete="off">
+        <button class="btn-primary" type="submit">Unirme a la partida 🎁</button>
+      </form>
+      <div class="form-error" id="joinError"></div>
+      <p class="small-note">🔔 Cuando salga una bola de tu cartón brillará en dorado:<br><b>tócala rápido</b> para tacharla antes de que salga la siguiente.</p>
+    </section>
+
+    <!-- Juego -->
+    <section id="gameView" class="hidden">
+      <div class="game-wrap">
+        <div class="status-line" id="statusLine"></div>
+        <div class="last-balls" id="lastBalls"></div>
+        <div id="cardArea"></div>
+        <div class="hint" id="hint"></div>
+        <button class="btn-gold btn-stats" id="myStatsBtn" type="button">📊 Ver mis estadísticas</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Overlay de bola -->
+  <div class="overlay hidden" id="ballOverlay">
+    <div class="overlay-box">
+      <div class="overlay-title" id="ballTitle">🎄 Sale una bola…</div>
+      <div class="drum" id="drumEl"><div class="drum-num" id="drumNum">?</div></div>
+      <div class="big-ball hidden" id="bigBallEl"><span id="bigBallNum">0</span></div>
+      <div class="ball-sub" id="ballSub">Toca la pantalla para ver tu cartón enseguida</div>
+    </div>
+  </div>
+
+  <!-- Overlay de recuento -->
+  <div class="overlay hidden" id="recountOverlay">
+    <div class="overlay-box">
+      <div class="overlay-title">🔔 ¡Recuento de bolas!</div>
+      <div class="shelf">
+        <p style="color:#5b6b57;font-weight:700;margin-bottom:12px;">Estas son todas las bolas que han salido:</p>
+        <div class="shelf-grid" id="shelfGrid"></div>
+      </div>
+      <button class="btn-close" id="recountCloseBtn" type="button">Ver mi cartón 👀</button>
+    </div>
+  </div>
+
+  <!-- Banner Línea / Bingo -->
+  <div class="overlay hidden" id="bannerOverlay" style="z-index:60;">
+    <div class="overlay-box">
+      <div style="font-size:54px;">🎉</div>
+      <div class="banner-text" id="bannerText"></div>
+      <div class="banner-sub" id="bannerSub"></div>
+      <button class="btn-close" id="bannerCloseBtn" type="button">¡A seguir jugando!</button>
+    </div>
+  </div>
+
+  <!-- Modal de puntuaciones -->
+  <div class="overlay hidden" id="scoresOverlay">
+    <div class="overlay-box">
+      <div class="overlay-title">🏆 Clasificación</div>
+      <div class="shelf" style="text-align:left;">
+        <table class="scores-table">
+          <thead><tr><th>#</th><th>Jugador</th><th>Puntos</th></tr></thead>
+          <tbody id="scoresBody"></tbody>
+        </table>
+      </div>
+      <button class="btn-close" id="scoresCloseBtn" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <!-- Modal de estadísticas personales -->
+  <div class="overlay hidden" id="statsOverlay">
+    <div class="overlay-box">
+      <div class="overlay-title">📊 Mis estadísticas</div>
+      <div class="shelf" style="text-align:left;">
+        <div id="myStatsBody"></div>
+      </div>
+      <button class="btn-close" id="statsCloseBtn" type="button">Cerrar</button>
+    </div>
+  </div>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/player.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "name": "bingo-navideno",
+  "version": "1.0.0",
+  "description": "Bingo Navideño Interactivo en red local para la cena de Navidad",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "socket.io": "^4.7.5",
+    "qrcode": "^1.5.3"
+  }
+}

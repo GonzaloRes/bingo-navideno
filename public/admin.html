@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Panel del Anfitrión 🎅 — Bingo Navideño</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+
+  <!-- Acceso con contraseña -->
+  <div class="overlay" id="adminLogin">
+    <div class="card-panel" style="margin:0;">
+      <div style="font-size:44px;">🔒</div>
+      <h1>Panel del Anfitrión</h1>
+      <p>Escribe la contraseña para entrar.</p>
+      <form id="loginForm">
+        <input class="name-input" id="adminPassword" type="password" placeholder="Contraseña" autocomplete="current-password">
+        <button class="btn-primary" type="submit">Entrar 🎅</button>
+      </form>
+      <div class="form-error" id="loginError"></div>
+    </div>
+  </div>
+
+  <div id="adminApp" class="hidden">
+  <header class="topbar">
+    <div class="brand">🎅 Panel del Anfitrión<span class="sub">Bingo Navideño · Control de la partida</span></div>
+    <span class="pill" id="roundPill">Ronda 0</span>
+  </header>
+  <div class="garland">🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵 🟢 🟣 🔴 🟡 🔵</div>
+
+  <main>
+    <div class="admin-grid">
+      <div>
+        <!-- Sorteo -->
+        <section class="panel">
+          <h2>🎲 Sorteo</h2>
+          <div class="current-ball-line" id="currentBallLine">Sin partida en curso</div>
+          <div class="last5" id="last5"></div>
+          <p style="text-align:center;font-size:12px;color:#5b6b57;margin:2px 0 8px;">¿Te has equivocado al sacar una bola? Pulsa una bola reciente para <b>quitarla del bombo</b>: se desmarcará en los móviles de quienes la tengan y podrá salir otra vez.</p>
+          <button class="btn-big" id="drawBtn" type="button">🎄 Sacar bola</button>
+          <div class="admin-msg" id="drawMsg"></div>
+          <div id="manualWrap" class="hidden">
+            <h3>Modo manual: pulsa el número que ha salido en el bombo 🎱</h3>
+            <div class="manual-grid" id="manualGrid"></div>
+          </div>
+          <hr style="border:none;border-top:2px dashed #d9d2b8;margin:14px 0;">
+          <button class="btn-gold" id="recountBtn" type="button">🔔 Recuento de bolas</button>
+          <div class="btn-row">
+            <button class="btn-gold" id="startBtn" type="button" style="margin-bottom:0;">▶️ Empezar / Siguiente ronda</button>
+            <button class="btn-danger-ghost" id="resetBtn" type="button">🔄 Reiniciar torneo</button>
+          </div>
+          <button class="btn-danger-ghost" id="endGameBtn" type="button" style="width:100%;margin-top:10px;">🏁 Terminar el juego entero (volver a la ronda 0)</button>
+          <p style="font-size:12px;color:#5b6b57;margin-top:10px;">«Siguiente ronda» genera cartones nuevos conservando los puntos. «Reiniciar torneo» pone los puntos a 0 y empieza una partida nueva. «Terminar el juego entero» borra puntos, cartones y bolas, vuelve a la ronda 0 y devuelve a todos los jugadores a la pantalla de nombre.</p>
+        </section>
+
+        <!-- Configuración -->
+        <section class="panel">
+          <h2>⚙️ Configuración de la sala</h2>
+          <div class="field-row">
+            <label class="field">Puntos por Línea
+              <input type="number" id="pointsLine" min="0" max="100" value="3">
+            </label>
+            <label class="field">Puntos por Bingo
+              <input type="number" id="pointsBingo" min="0" max="200" value="10">
+            </label>
+            <label class="field">Ventana de empate (seg.)
+              <input type="number" id="tieWindow" min="0" max="10" step="1" value="2">
+            </label>
+          </div>
+          <div class="field">Modo de sorteo
+            <div class="mode-toggle" style="margin-top:5px;">
+              <button type="button" id="modeVirtual">🎰 Virtual (bombo automático)</button>
+              <button type="button" id="modeManual">🎱 Manual (bombo físico)</button>
+            </div>
+          </div>
+          <label class="check-row"><input type="checkbox" id="multiLines"> Permitir varias líneas por partida (una por fila y jugador; si no, solo puntúa la primera línea de la ronda)</label>
+          <button class="btn-gold" id="saveSettingsBtn" type="button" style="margin-top:8px;">💾 Guardar configuración</button>
+          <p style="font-size:12px;color:#5b6b57;">La ventana de empate: si otro jugador canta Línea/Bingo dentro de esos segundos, también recibe sus puntos.</p>
+        </section>
+      </div>
+
+      <div>
+        <!-- QR -->
+        <section class="panel qr-wrap">
+          <h2>📱 Que la familia se conecte escaneando esto</h2>
+          <img id="qrImg" alt="Código QR para unirse al bingo">
+          <div class="url-box" id="lanUrlBox">Cargando dirección local…</div>
+          <div class="url-box" id="localUrlBox"></div>
+          <a class="btn-gold" href="/puntos" target="_blank" rel="noopener" style="display:block;text-decoration:none;text-align:center;margin-top:12px;">📺 Abrir vista para la TV (/puntos)</a>
+          <p style="font-size:12px;color:#5b6b57;margin-top:8px;">Los móviles deben estar en la misma red WiFi que este ordenador. También puedes crear una tarjeta NFC pegando este enlace en el móvil del anfitrión.</p>
+        </section>
+
+        <!-- Jugadores -->
+        <section class="panel">
+          <h2>👥 Jugadores en directo</h2>
+          <div style="overflow-x:auto;">
+            <table class="players-table">
+              <thead>
+                <tr><th>Jugador</th><th>Puntos</th><th>Para Línea</th><th>Para Bingo</th><th></th></tr>
+              </thead>
+              <tbody id="playersBody"></tbody>
+            </table>
+          </div>
+          <p style="font-size:12px;color:#5b6b57;margin-top:10px;">Pulsa el <b>nombre</b> de un jugador para ver su ficha avanzada y su cartón en tiempo real. «Para Línea / Bingo» se calcula con los números que el jugador ya ha tachado en su móvil.</p>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Banner -->
+  <div class="overlay hidden" id="bannerOverlay" style="z-index:60;">
+    <div class="overlay-box">
+      <div style="font-size:54px;">🎉</div>
+      <div class="banner-text" id="bannerText"></div>
+      <div class="banner-sub" id="bannerSub"></div>
+      <button class="btn-close" id="bannerCloseBtn" type="button">¡A seguir jugando!</button>
+    </div>
+  </div>
+
+  <!-- Ficha avanzada de jugador (cartón en tiempo real) -->
+  <div class="overlay hidden" id="playerDetailOverlay" style="z-index:70;">
+    <div class="overlay-box" style="max-width:720px;">
+      <div class="overlay-title" id="playerDetailTitle">Jugador</div>
+      <div class="shelf" style="text-align:left;">
+        <div id="playerDetailBody"></div>
+      </div>
+      <button class="btn-close" id="playerDetailCloseBtn" type="button">Cerrar</button>
+    </div>
+  </div>
+  </div><!-- /adminApp -->
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/shared.js"></script>
+  <script src="/admin.js"></script>
+</body>
+</html>
