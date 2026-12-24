@@ -22,6 +22,8 @@ app.get('/api/info', (req, res) => res.json({ lanUrl: getLanUrl(), port: Number(
 
 // ---------- Utilidades ----------
 function getLanIp() {
+  // IP manual (p. ej. el hotspot de Windows, 192.168.137.1): manda sobre la automática
+  if (process.env.BINGO_HOST_IP) return process.env.BINGO_HOST_IP;
   const nets = os.networkInterfaces();
   const all = [];
   for (const [name, list] of Object.entries(nets)) {

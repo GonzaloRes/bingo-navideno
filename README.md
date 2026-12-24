@@ -60,6 +60,9 @@ para terminar la ronda, reiniciar el torneo o terminar el juego entero.
   No hace falta internet.
 - Si Windows pregunta por el firewall al primer arranque, pulsa **Permitir**
   (red privada).
+- **Hotspot de Windows:** si creas tu propia WiFi con el *Punto de acceso
+  móvil* de Windows, arranca con IP manual para que el QR apunte a esa red:
+  `$env:BINGO_HOST_IP = "192.168.137.1"; npm start`.
 - **Tarjetas NFC:** guardan la dirección del momento en que las grabas. Si
   cambias de casa/red, regrábalas allí con la IP que muestre el panel
   (o usa el QR, que no caduca). Truco: reserva una IP fija para el PC en el
