@@ -83,6 +83,13 @@
     $('phasePill').textContent = phaseText[display.phase] || display.phase;
     $('drawnCount').textContent = `${display.drawn.length} de 90 bolas`;
     if (display.qrDataUrl) $('qrImg').src = display.qrDataUrl;
+    if (display.wifiQrDataUrl) {
+      $('wifiQrWrap').classList.remove('hidden');
+      $('tvWifiQrImg').src = display.wifiQrDataUrl;
+      $('tvWifiSsid').textContent = display.wifiSsid;
+    } else {
+      $('wifiQrWrap').classList.add('hidden');
+    }
     if (display.lanUrl) $('lanUrlBox').textContent = display.lanUrl;
     if (display.settings) {
       $('pointsLine').textContent = `Línea: ${display.settings.pointsLine} pts · Bingo: ${display.settings.pointsBingo} pts`;
@@ -191,6 +198,11 @@
       renderRecent(s.drawn);
       $('drawnCount').textContent = `${s.drawn.length} de 90 bolas`;
       if (s.qrDataUrl) $('qrImg').src = s.qrDataUrl;
+      if (s.wifiQrDataUrl) {
+        $('wifiQrWrap').classList.remove('hidden');
+        $('tvWifiQrImg').src = s.wifiQrDataUrl;
+        $('tvWifiSsid').textContent = s.wifiSsid;
+      }
       if (s.lanUrl) $('lanUrlBox').textContent = s.lanUrl;
     }
   });

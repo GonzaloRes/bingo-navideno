@@ -48,9 +48,18 @@
         </section>
         <section class="tv-panel tv-qr">
           <h2>📱 Juega desde tu móvil</h2>
-          <img id="qrImg" alt="Código QR para unirse al bingo">
+          <div class="tv-qr-dual">
+            <figure id="wifiQrWrap" class="hidden">
+              <figcaption>1️⃣ WiFi<br><span id="tvWifiSsid"></span></figcaption>
+              <img id="tvWifiQrImg" alt="Código QR para conectarse al WiFi del juego">
+            </figure>
+            <figure>
+              <figcaption>2️⃣ Entrar al bingo</figcaption>
+              <img id="qrImg" alt="Código QR para unirse al bingo">
+            </figure>
+          </div>
           <div class="tv-url" id="lanUrlBox">…</div>
-          <p>Escanea el código con la cámara del móvil (misma WiFi que la tele)</p>
+          <p>Escanea primero el QR del WiFi y después el del bingo, con la cámara del móvil</p>
         </section>
       </aside>
     </div>

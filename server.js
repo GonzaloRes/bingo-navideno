@@ -9,6 +9,8 @@ const QRCode = require('qrcode');
 
 const PORT = process.env.PORT || 3000;
 const ADMIN_PASSWORD = process.env.BINGO_ADMIN_PASSWORD || '1234';
+const WIFI_SSID = process.env.BINGO_WIFI_SSID || '';
+const WIFI_PASSWORD = process.env.BINGO_WIFI_PASSWORD || '';
 const SAVE_FILE = path.join(__dirname, 'estado_partida.json');
 
 const app = express();
@@ -69,6 +71,15 @@ let state = {
 let lastDrawAt = 0;
 let endRoundTimer = null;
 let qrCache = { url: '', dataUrl: '' };
+let wifiQrDataUrl = '';
+function wifiQrEscape(s) {
+  return String(s).replace(/([\\;,":])/g, '\\$1');
+}
+async function initWifiQr() {
+  if (!WIFI_SSID) return;
+  const payload = `WIFI:T:WPA;S:${wifiQrEscape(WIFI_SSID)};P:${wifiQrEscape(WIFI_PASSWORD)};;`;
+  wifiQrDataUrl = await QRCode.toDataURL(payload, { width: 320, margin: 2 });
+}
 // El QR se regenera solo si cambia la IP (antes quedaba la del arranque y fallaba al cambiar de red)
 function ensureQr(url) {
   if (qrCache.url === url) return qrCache.dataUrl;
@@ -326,6 +337,8 @@ function adminState() {
     lanUrl: getLanUrl(),
     localUrl: `http://localhost:${PORT}`,
     qrDataUrl: ensureQr(getLanUrl()),
+    wifiSsid: WIFI_SSID,
+    wifiQrDataUrl,
     players: [...state.players.values()].map((p) => ({
       playerId: p.playerId,
       name: p.name,
@@ -364,6 +377,8 @@ function displayState() {
     scores: scoresList().map((s) => ({ name: s.name, points: s.points })),
     lanUrl: getLanUrl(),
     qrDataUrl: ensureQr(getLanUrl()),
+    wifiSsid: WIFI_SSID,
+    wifiQrDataUrl,
   };
 }
 function broadcastDisplay() {
@@ -814,6 +829,9 @@ loadState();
 
 server.listen(PORT, '0.0.0.0', () => {
   ensureQr(getLanUrl());
+  initWifiQr()
+    .then(() => { broadcastAdmin(); broadcastDisplay(); })
+    .catch((e) => console.error('No se pudo generar el QR del WiFi:', e.message));
   broadcastAdmin();
   broadcastDisplay();
   console.log('');

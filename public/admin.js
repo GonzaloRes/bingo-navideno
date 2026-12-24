@@ -304,6 +304,13 @@
           ? '🏁 Ronda terminada. Pulsa «Empezar / Siguiente ronda».'
           : 'Pulsa «Empezar partida» para repartir los cartones';
     if (admin.qrDataUrl) $('qrImg').src = admin.qrDataUrl;
+    if (admin.wifiQrDataUrl) {
+      $('wifiQrWrap').classList.remove('hidden');
+      $('wifiQrImg').src = admin.wifiQrDataUrl;
+      $('wifiSsidBox').textContent = `📶 Red WiFi: ${admin.wifiSsid}`;
+    } else {
+      $('wifiQrWrap').classList.add('hidden');
+    }
     $('lanUrlBox').textContent = `📱 Móviles: ${admin.lanUrl}`;
     $('localUrlBox').textContent = `💻 Este ordenador (jugador): ${admin.localUrl}`;
     syncSettings(admin.settings);
