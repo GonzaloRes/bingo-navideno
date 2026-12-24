@@ -61,7 +61,21 @@ let state = {
 };
 let lastDrawAt = 0;
 let endRoundTimer = null;
-let qrDataUrl = '';
+let qrCache = { url: '', dataUrl: '' };
+// El QR se regenera solo si cambia la IP (antes quedaba la del arranque y fallaba al cambiar de red)
+function ensureQr(url) {
+  if (qrCache.url === url) return qrCache.dataUrl;
+  QRCode.toDataURL(url, { width: 320, margin: 2 })
+    .then((dataUrl) => {
+      if (getLanUrl() === url) {
+        qrCache = { url, dataUrl };
+        broadcastAdmin();
+        broadcastDisplay();
+      }
+    })
+    .catch(() => {});
+  return qrCache.dataUrl;
+}
 
 function saveState() {
   try {
@@ -304,7 +318,7 @@ function adminState() {
     bingoPending: !!state.firstBingoAt && state.phase === 'playing',
     lanUrl: getLanUrl(),
     localUrl: `http://localhost:${PORT}`,
-    qrDataUrl,
+    qrDataUrl: ensureQr(getLanUrl()),
     players: [...state.players.values()].map((p) => ({
       playerId: p.playerId,
       name: p.name,
@@ -342,7 +356,7 @@ function displayState() {
     },
     scores: scoresList().map((s) => ({ name: s.name, points: s.points })),
     lanUrl: getLanUrl(),
-    qrDataUrl,
+    qrDataUrl: ensureQr(getLanUrl()),
   };
 }
 function broadcastDisplay() {
@@ -791,12 +805,8 @@ io.on('connection', (socket) => {
 // ---------- Arranque ----------
 loadState();
 
-server.listen(PORT, '0.0.0.0', async () => {
-  try {
-    qrDataUrl = await QRCode.toDataURL(getLanUrl(), { width: 320, margin: 2 });
-  } catch (e) {
-    console.error('No se pudo generar el QR:', e.message);
-  }
+server.listen(PORT, '0.0.0.0', () => {
+  ensureQr(getLanUrl());
   broadcastAdmin();
   broadcastDisplay();
   console.log('');

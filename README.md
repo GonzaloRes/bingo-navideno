@@ -81,8 +81,8 @@ npm start
 ## 🛠️ Si algo falla (30 segundos)
 
 - **El móvil no carga la página:** ¿misma WiFi? Copia la dirección exacta del
-  panel a mano en el navegador del móvil. Si has cambiado de red, reinicia el
-  servidor (el QR se regenera).
+  panel a mano en el navegador del móvil. Si la IP ha cambiado, el QR se
+  actualiza solo al cabo de un segundo; si sigue fallando, reinicia el servidor.
 - **Puerto 3000 ocupado:** cierra la otra ventana del servidor, o arranca en
   otro puerto: `$env:PORT = "3001"; npm start` y usa `http://localhost:3001/admin`.
 - **Se ha cortado la partida:** el estado se guarda solo en
