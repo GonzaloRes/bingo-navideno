@@ -18,7 +18,7 @@ cartón, y la tele muestra la clasificación y la bola en grande.
 3. **Arranca el servidor**
    - Windows: doble clic en **`iniciar.bat`** (la primera vez instala solo las dependencias).
    - Mac/Linux: `npm install && npm start`
-4. Abre **http://localhost:3000/admin** y entra con la contraseña **`enzo`**.
+4. Abre **http://localhost:3000/admin** y entra con la contraseña **`1234`**.
 5. En los móviles (misma WiFi) escanea el **QR** del panel o abre la dirección
    que muestra (ej. `http://192.168.1.35:3000`). ¡A jugar! 🎉
 
@@ -67,7 +67,7 @@ para terminar la ronda, reiniciar el torneo o terminar el juego entero.
 
 ## 🔒 Contraseña del anfitrión
 
-Por defecto es **`enzo`** (está en el código, porque es público). Para
+Por defecto es **`1234`** (está en el código, porque es público). Para
 cambiarla, define la variable `BINGO_ADMIN_PASSWORD` antes de arrancar:
 
 ```powershell

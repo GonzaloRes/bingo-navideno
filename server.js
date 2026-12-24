@@ -8,7 +8,7 @@ const { Server } = require('socket.io');
 const QRCode = require('qrcode');
 
 const PORT = process.env.PORT || 3000;
-const ADMIN_PASSWORD = process.env.BINGO_ADMIN_PASSWORD || 'enzo';
+const ADMIN_PASSWORD = process.env.BINGO_ADMIN_PASSWORD || '1234';
 const SAVE_FILE = path.join(__dirname, 'estado_partida.json');
 
 const app = express();
